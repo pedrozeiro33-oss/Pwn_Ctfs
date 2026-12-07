@@ -53,7 +53,7 @@ for i in range(102):
 
 p.sendline(payload)  # envia os dados da variável para a entrada do programa
 
-print(p.recvall().decode())  # recvall lê e exibe todos os bytes retornados pelo programa e decode apenas deixa eles em formado ASCII 
+print(p.recvall().decode())  # recvall lê e exibe todos os bytes retornados pelo programa e decode apenas deixa eles em formato ASCII 
 ```
 
 ## Execução e resultado
