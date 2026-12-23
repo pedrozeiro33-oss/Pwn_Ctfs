@@ -231,6 +231,15 @@ p.sendline(payload)
 # Recebe o resultado
 print(p.recvall(timeout=2).decode())
 ```
+## Conclusão
+O desafio write4 ensina uma técnica fundamental em exploração binária: a capacidade de injetar dados arbitrários na memória do processo usando apenas gadgets ROP, sem depender de strings já presentes no binário ou de funções prontas de leitura (como read ou fgets).
+O raciocínio para resolver o desafio seguiu uma sequência lógica de etapas:
 
+    Identificar o objetivo: chamar print_file() passando "flag.txt" como argumento. Como a string não existe no binário, é necessário escrevê-la manualmente em algum lugar da memória.
+    Escolher o destino: a seção .bss (0x00601038) é um local gravável com espaço suficiente (8 bytes) para armazenar exatamente a string "flag.txt".
+    Encontrar o gadget de escrita: mov qword ptr [r14], r15 ; ret (0x400628) permite escrever o conteúdo de r15 no endereço apontado por r14.
+    Controlar os registradores: o gadget pop r14 ; pop r15 ; ret (0x400690) carrega os valores desejados da pilha para r14 (endereço da .bss) e r15 (a string "flag.txt").
+    Passar o argumento: o gadget pop rdi ; ret (0x400693) coloca o endereço da .bss em rdi, seguindo a convenção de chamada do x86_64, para então chamar print_file@plt (0x400510).
+    
 ## Observação sobre a arquitetura MIPS
 O enunciado original também menciona a versão MIPS do desafio e o cuidado com o branch delay slot — isso é específico da variante MIPS do ROP Emporium e não se aplica à análise acima, que trata exclusivamente da versão x86_64.
